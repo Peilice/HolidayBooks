@@ -300,19 +300,19 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
 .petal.r { border-radius: 50%; }
 @keyframes fall { to { transform: translate(var(--sway, 20px), var(--fall, 600px)) rotate(400deg); } }
 
-.glowc { opacity: .15; transition: opacity .6s; }
-.lit .glowc { opacity: .6; }
+.glowc { opacity: 0; transition: opacity .6s; }
+.lit .glowc { opacity: 1; }
+.litl { opacity: 0; transition: opacity .5s; }
+.lit .litl { opacity: 1; }
 .s-bird .hurt { --hurt: 1; }
-.s-angry .sky2 { fill: #ece3f3; transition: fill 1s .2s; }
-.s-angry.done .sky2 { fill: #f5c2b0; }
+.s-angry .sky2 { fill: #ffffff; transition: fill 1s .2s; }
+.s-angry.done .sky2 { fill: #f6b49c; }
 .s-angry .boss { --es: 1; --ef: 0; }
 .s-angry.done .boss { --es: 0; --ef: 1; }
 .lan4 use { --lc: #b9b2a6; }
 .lan4.on use { --lc: #d94b3d; }
 .fwk { opacity: 0; transform-box: fill-box; transform-origin: center; }
 .done .fwk, .s-safe .fwk { animation: burst 1.8s ease-out infinite; }
-.fwk:nth-of-type(2n) { animation-delay: .6s; }
-.fwk:nth-of-type(3n) { animation-delay: 1.1s; }
 @keyframes burst { 0% { opacity: 0; transform: scale(.2); } 25% { opacity: 1; } 100% { opacity: 0; transform: scale(1.15); } }
 
 /* ---------- 直向平板：單頁，圖在上、字在下 ---------- */
@@ -340,6 +340,7 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
 
 <svg class="defs" aria-hidden="true" focusable="false">
   <defs>
+    <radialGradient id="lglow"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".95"/><stop offset=".45" stop-color="#ffd54a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb627" stop-opacity="0"/></radialGradient>
     <!-- 古裝人物：腳底中心為原點；--robe 衣服、--sash 腰帶、--hair 頭髮、--beard 白鬍子[˙ㄗ]、--buns 兩側髮髻、--smile/--frown 表情 -->
     <symbol id="folk" overflow="visible">
       <g stroke="#263042" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
@@ -473,13 +474,8 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
           <div class="pg pic">
             <div class="art">
               <svg viewBox="0 0 400 300" role="group" aria-label="元宵節晚上，村子[˙ㄗ]裡掛滿紅燈籠">
-                <rect width="400" height="300" fill="#22305a"/>
-                <g fill="#fff3c4"><circle cx="30" cy="30" r="2"/><circle cx="90" cy="60" r="2.5"/><circle cx="180" cy="20" r="2"/><circle cx="260" cy="50" r="2"/><circle cx="380" cy="30" r="2.5"/></g>
-                <circle cx="330" cy="60" r="26" fill="#fff3c4"/>
-                <path d="M0 240 Q200 226 400 240 V300 H0Z" fill="#3b3550"/>
-                <use href="#chouse" transform="translate(20 246) scale(1)"/><use href="#chouse" transform="translate(140 240) scale(1.25)"/><use href="#chouse" transform="translate(300 246) scale(1)"/>
-                <path d="M0 110 Q100 140 200 110 T400 110" stroke="#cfc4a8" stroke-width="2" fill="none"/>
-                <g data-act="lit" role="button" tabindex="0" aria-label="點亮燈籠"><circle class="glowc" cx="40" cy="140" r="28" fill="#ffd54a"/><use href="#lantern" transform="translate(40 114) scale(1.05)"/><circle class="glowc" cx="120" cy="152" r="28" fill="#ffd54a"/><use href="#lantern" transform="translate(120 126) scale(1.05)"/><circle class="glowc" cx="200" cy="138" r="28" fill="#ffd54a"/><use href="#lantern" transform="translate(200 112) scale(1.05)"/><circle class="glowc" cx="280" cy="152" r="28" fill="#ffd54a"/><use href="#lantern" transform="translate(280 126) scale(1.05)"/><circle class="glowc" cx="360" cy="140" r="28" fill="#ffd54a"/><use href="#lantern" transform="translate(360 114) scale(1.05)"/><rect x="0" y="100" width="400" height="90" fill="transparent"/></g>
+                <image href="圖/底0-封面.webp" x="0" y="0" width="400" height="300"/>
+                <g data-act="lit" role="button" tabindex="0" aria-label="點亮燈籠"><circle class="glowc" cx="40" cy="73.2" r="38" fill="url(#lglow)" style="mix-blend-mode:screen"/><image href="../共用/圖/物-紅燈籠-暗.webp" x="25.1" y="48.2" width="29.7" height="46"/><image class="litl" href="../共用/圖/物-紅燈籠-亮.webp" x="25.1" y="48.2" width="29.7" height="46"/><circle class="glowc" cx="120" cy="89.6" r="38" fill="url(#lglow)" style="mix-blend-mode:screen"/><image href="../共用/圖/物-紅燈籠-暗.webp" x="105.1" y="64.6" width="29.7" height="46"/><image class="litl" href="../共用/圖/物-紅燈籠-亮.webp" x="105.1" y="64.6" width="29.7" height="46"/><circle class="glowc" cx="200" cy="95.0" r="38" fill="url(#lglow)" style="mix-blend-mode:screen"/><image href="../共用/圖/物-紅燈籠-暗.webp" x="185.1" y="70.0" width="29.7" height="46"/><image class="litl" href="../共用/圖/物-紅燈籠-亮.webp" x="185.1" y="70.0" width="29.7" height="46"/><circle class="glowc" cx="280" cy="89.6" r="38" fill="url(#lglow)" style="mix-blend-mode:screen"/><image href="../共用/圖/物-紅燈籠-暗.webp" x="265.1" y="64.6" width="29.7" height="46"/><image class="litl" href="../共用/圖/物-紅燈籠-亮.webp" x="265.1" y="64.6" width="29.7" height="46"/><circle class="glowc" cx="360" cy="73.2" r="38" fill="url(#lglow)" style="mix-blend-mode:screen"/><image href="../共用/圖/物-紅燈籠-暗.webp" x="345.1" y="48.2" width="29.7" height="46"/><image class="litl" href="../共用/圖/物-紅燈籠-亮.webp" x="345.1" y="48.2" width="29.7" height="46"/><rect x="0" y="30" width="400" height="100" fill="transparent"/></g>
               </svg>
             </div>
             <p class="hint">點點看燈籠！</p>
@@ -492,13 +488,9 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
           <div class="pg pic">
             <div class="art">
               <svg viewBox="0 0 400 300" role="group" aria-label="受傷的神鳥落在樹林邊，獵人拿著[˙ㄓㄜ]弓">
-                <rect width="400" height="300" fill="#cfe3ef"/>
-                <use href="#cloud" transform="translate(90 50) scale(1)"/><use href="#cloud" transform="translate(260 34) scale(0.8)"/>
-                <path d="M0 170 Q100 130 200 160 T400 150 V300 H0Z" fill="#b6d9a5"/>
-                <path d="M0 236 Q200 222 400 236 V300 H0Z" fill="#9cc96f"/>
-                <use href="#pine" transform="translate(30 236) scale(1.3)"/><use href="#pine" transform="translate(70 230) scale(1)"/><use href="#pine" transform="translate(380 228) scale(1.2)"/>
-                <use href="#hunter" transform="translate(330 278) scale(0.8)"/>
-                <g data-act="done" role="button" tabindex="0" aria-label="點神鳥，幫牠飛回家"><g class="mover" style="--x1:150px;--y1:250px;--s1:1;--x2:300px;--y2:40px;--s2:0.45;--md:0s;--mt:2.2s"><use class="hurt" href="#bird" transform="translate(0 0) scale(1)"/><circle cx="0" cy="-10" r="40" fill="transparent"/></g></g>
+                <image href="圖/底1-神鳥.webp" x="0" y="0" width="400" height="300"/>
+                <image href="圖/人-獵人.webp" x="296.6" y="142" width="78.8" height="146"/>
+                <g data-act="done" role="button" tabindex="0" aria-label="點神鳥，幫牠飛回家"><g class="mover" style="--x1:160px;--y1:262px;--s1:1;--x2:250px;--y2:96px;--s2:0.42;--md:0s;--mt:2.2s"><image href="圖/人-神鳥-受傷.webp" x="-50.3" y="-124" width="100.5" height="124"/><rect x="-50" y="-124" width="100" height="126" fill="transparent"/></g></g>
               </svg>
             </div>
             <p class="hint"><span class="a">點神鳥，幫牠 飛回家！</span><span class="b">神鳥 飛回 天上了[˙ㄌㄜ]！</span></p>
@@ -516,19 +508,14 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
           <div class="pg pic">
             <div class="art">
               <svg viewBox="0 0 400 300" role="group" aria-label="天上的宮殿，天帝看到受傷的神鳥，好生氣">
-                <rect class="sky2" width="400" height="300"/>
-                <g stroke="#263042" stroke-width="3" stroke-linejoin="round">
-                  <path d="M40 120 Q60 118 70 108 L130 80 L190 108 Q200 118 220 120Z" fill="#c8423a"/>
-                  <rect x="60" y="120" width="140" height="80" fill="#f3e2c0"/>
-                  <rect x="112" y="150" width="36" height="50" fill="#c8423a"/>
-                </g>
-                <use href="#cloud" transform="translate(60 210) scale(2.2)"/><use href="#cloud" transform="translate(170 214) scale(2)"/><use href="#cloud" transform="translate(300 226) scale(2.4)"/><use href="#cloud" transform="translate(330 90) scale(1)"/>
-                <use href="#bird" transform="translate(90 236) scale(0.7)" style="--hurt:1"/>
-                <g data-act="done" role="button" tabindex="0" aria-label="點天帝"><g class="wob"><use class="boss" href="#emperor" transform="translate(270 236) scale(0.95)"/></g><rect x="236" y="110" width="70" height="130" fill="transparent"/></g>
+                <image href="圖/底2-天帝.webp" x="0" y="0" width="400" height="300"/>
+                <rect class="sky2" width="400" height="300" style="mix-blend-mode:multiply"/>
+                <image href="圖/人-神鳥-受傷.webp" x="67.6" y="186" width="64.9" height="80"/>
+                <g data-act="done" role="button" tabindex="0" aria-label="點天帝"><g class="wob"><image class="hide-done" href="圖/人-天帝-微笑.webp" x="251.4" y="98" width="89.2" height="156" style="--sd:0s"/><image class="show-done" href="圖/人-天帝-生氣.webp" x="251.4" y="98" width="89.2" height="156" style="--sd:0s"/></g><rect x="250" y="98" width="92" height="158" fill="transparent"/></g>
                 <g class="show-done" style="--sd:.5s">
-                  <path d="M150 40 H330 Q342 40 342 52 V92 Q342 104 330 104 H312 L298 118 L300 104 H150 Q138 104 138 92 V52 Q138 40 150 40Z" fill="#fff" stroke="#263042" stroke-width="2.5"/>
-                  <text x="240" y="70" text-anchor="middle" font-size="19" fill="#c8423a">正[ㄓㄥ]月十五，</text>
-                  <text x="240" y="94" text-anchor="middle" font-size="19" fill="#c8423a">去人間放火！</text>
+                  <path d="M132 14 H318 Q330 14 330 26 V70 Q330 82 318 82 H306 L292 98 L290 82 H132 Q120 82 120 70 V26 Q120 14 132 14Z" fill="#fff" stroke="#263042" stroke-width="2.5"/>
+                  <text x="225" y="44" text-anchor="middle" font-size="19" fill="#c8423a">正[ㄓㄥ]月十五，</text>
+                  <text x="225" y="70" text-anchor="middle" font-size="19" fill="#c8423a">去人間放火！</text>
                 </g>
               </svg>
             </div>
@@ -546,17 +533,12 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
           <div class="pg pic">
             <div class="art">
               <svg viewBox="0 0 400 300" role="group" aria-label="好心的仙女飛到人間，告訴大家這個消息">
-                <rect width="400" height="300" fill="#cfe3ef"/>
-                <path d="M0 200 Q120 170 240 196 T400 186 V300 H0Z" fill="#b6d9a5"/>
-                <path d="M0 250 Q200 236 400 250 V300 H0Z" fill="#e9d5a8"/>
-                <use href="#chouse" transform="translate(20 254) scale(0.9)"/><use href="#chouse" transform="translate(290 250) scale(1)"/>
-                <use href="#folk" transform="translate(150 286) scale(0.6)" style="--robe:#8a5228;--frown:1;--smile:0"/>
-                <use href="#folk" transform="translate(186 288) scale(0.56)" style="--robe:#d9667a;--buns:1;--frown:1;--smile:0"/>
-                <use href="#folk" transform="translate(218 290) scale(0.44)" style="--robe:#f2a541;--frown:1;--smile:0"/>
-                <g data-act="done" role="button" tabindex="0" aria-label="點仙女，飛到人間"><g class="mover" style="--x1:300px;--y1:110px;--s1:0.62;--x2:260px;--y2:280px;--s2:0.66;--md:0s;--mt:2s"><use href="#cloud" transform="translate(0 4) scale(1.4)"/><use href="#fairy" transform="translate(0 0) scale(1)"/><rect x="-40" y="-120" width="80" height="130" fill="transparent"/></g></g>
+                <image href="圖/底3-仙女.webp" x="0" y="0" width="400" height="300"/>
+                <image href="../共用/圖/人-村民爸爸-愁.webp" x="135.1" y="178" width="49.8" height="112"/><image href="../共用/圖/人-村民媽媽-愁.webp" x="180.9" y="188" width="42.2" height="104"/><image href="../共用/圖/人-村民男孩-愁.webp" x="221.2" y="218" width="33.6" height="76"/>
+                <g data-act="done" role="button" tabindex="0" aria-label="點仙女，飛到人間"><g class="mover" style="--x1:320px;--y1:118px;--s1:0.55;--x2:316px;--y2:292px;--s2:1;--md:0s;--mt:2s"><image href="圖/人-仙女-乘雲.webp" x="-45.7" y="-150" width="91.4" height="150"/><rect x="-46" y="-150" width="92" height="152" fill="transparent"/></g></g>
                 <g class="show-done" style="--sd:1.8s">
-                  <path d="M60 60 H190 Q200 60 200 70 V102 Q200 112 190 112 H170 L182 128 L156 112 H60 Q50 112 50 102 V70 Q50 60 60 60Z" fill="#fff" stroke="#263042" stroke-width="2.5"/>
-                  <text x="125" y="94" text-anchor="middle" font-size="20" fill="#263042">怎麼辦呢？</text>
+                  <path d="M106 88 H234 Q246 88 246 100 V128 Q246 140 234 140 H196 L184 158 L178 140 H106 Q94 140 94 128 V100 Q94 88 106 88Z" fill="#fff" stroke="#263042" stroke-width="2.5"/>
+                  <text x="170" y="121" text-anchor="middle" font-size="20" fill="#263042">怎麼辦呢？</text>
                 </g>
               </svg>
             </div>
@@ -575,13 +557,9 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
           <div class="pg pic">
             <div class="art">
               <svg viewBox="0 0 400 300" role="group" aria-label="正[ㄓㄥ]月十五晚上，家家戶戶掛上紅燈籠">
-                <rect width="400" height="300" fill="#22305a"/>
-                <g fill="#fff3c4"><circle cx="40" cy="30" r="2"/><circle cx="130" cy="20" r="2.5"/><circle cx="220" cy="40" r="2"/><circle cx="360" cy="26" r="2"/></g>
-                <path d="M0 240 Q200 226 400 240 V300 H0Z" fill="#3b3550"/>
-                <use href="#chouse" transform="translate(10 246) scale(1.1)" style="--win:#ffd54a"/><use href="#chouse" transform="translate(150 240) scale(1.2)" style="--win:#ffd54a"/><use href="#chouse" transform="translate(300 246) scale(1.1)" style="--win:#ffd54a"/>
-                <path d="M0 76 Q100 104 200 76 T400 76" stroke="#cfc4a8" stroke-width="2" fill="none"/>
-                <g class="lan4 req" data-act="tap" role="button" tabindex="0" aria-label="點亮第一盞燈籠" data-once><circle class="show-on" cx="40" cy="108" r="26" fill="#ffd54a" opacity=".5"/><use href="#lantern" transform="translate(40 82) scale(1)"/><circle cx="40" cy="108" r="26" fill="transparent"/></g><g class="lan4 req" data-act="tap" role="button" tabindex="0" aria-label="點亮第二盞燈籠" data-once><circle class="show-on" cx="120" cy="118" r="26" fill="#ffd54a" opacity=".5"/><use href="#lantern" transform="translate(120 92) scale(1)"/><circle cx="120" cy="118" r="26" fill="transparent"/></g><g class="lan4 req" data-act="tap" role="button" tabindex="0" aria-label="點亮第三盞燈籠" data-once><circle class="show-on" cx="200" cy="104" r="26" fill="#ffd54a" opacity=".5"/><use href="#lantern" transform="translate(200 78) scale(1)"/><circle cx="200" cy="104" r="26" fill="transparent"/></g><g class="lan4 req" data-act="tap" role="button" tabindex="0" aria-label="點亮第四盞燈籠" data-once><circle class="show-on" cx="280" cy="118" r="26" fill="#ffd54a" opacity=".5"/><use href="#lantern" transform="translate(280 92) scale(1)"/><circle cx="280" cy="118" r="26" fill="transparent"/></g><g class="lan4 req" data-act="tap" role="button" tabindex="0" aria-label="點亮第五盞燈籠" data-once><circle class="show-on" cx="360" cy="108" r="26" fill="#ffd54a" opacity=".5"/><use href="#lantern" transform="translate(360 82) scale(1)"/><circle cx="360" cy="108" r="26" fill="transparent"/></g>
-                <use class="fwk" href="#fw" transform="translate(90 40) scale(1)" style="--fc:#ffd54a"/><use class="fwk" href="#fw" transform="translate(300 34) scale(0.9)" style="--fc:#f29bb5"/><use class="fwk" href="#fw" transform="translate(200 30) scale(0.7)" style="--fc:#8fd3ff"/>
+                <image href="圖/底4-燈籠.webp" x="0" y="0" width="400" height="300"/>
+                <g class="lan4 req" data-act="tap" role="button" tabindex="0" aria-label="點亮第一盞燈籠" data-once><circle class="show-on" cx="40" cy="76.2" r="40" fill="url(#lglow)" style="mix-blend-mode:screen"/><image class="hide-on" href="../共用/圖/物-紅燈籠-暗.webp" x="23.2" y="48.2" width="33.6" height="52"/><image class="show-on" href="../共用/圖/物-紅燈籠-亮.webp" x="23.2" y="48.2" width="33.6" height="52"/><circle cx="40" cy="76.2" r="28" fill="transparent"/></g><g class="lan4 req" data-act="tap" role="button" tabindex="0" aria-label="點亮第二盞燈籠" data-once><circle class="show-on" cx="120" cy="92.6" r="40" fill="url(#lglow)" style="mix-blend-mode:screen"/><image class="hide-on" href="../共用/圖/物-紅燈籠-暗.webp" x="103.2" y="64.6" width="33.6" height="52"/><image class="show-on" href="../共用/圖/物-紅燈籠-亮.webp" x="103.2" y="64.6" width="33.6" height="52"/><circle cx="120" cy="92.6" r="28" fill="transparent"/></g><g class="lan4 req" data-act="tap" role="button" tabindex="0" aria-label="點亮第三盞燈籠" data-once><circle class="show-on" cx="200" cy="98.0" r="40" fill="url(#lglow)" style="mix-blend-mode:screen"/><image class="hide-on" href="../共用/圖/物-紅燈籠-暗.webp" x="183.2" y="70.0" width="33.6" height="52"/><image class="show-on" href="../共用/圖/物-紅燈籠-亮.webp" x="183.2" y="70.0" width="33.6" height="52"/><circle cx="200" cy="98.0" r="28" fill="transparent"/></g><g class="lan4 req" data-act="tap" role="button" tabindex="0" aria-label="點亮第四盞燈籠" data-once><circle class="show-on" cx="280" cy="92.6" r="40" fill="url(#lglow)" style="mix-blend-mode:screen"/><image class="hide-on" href="../共用/圖/物-紅燈籠-暗.webp" x="263.2" y="64.6" width="33.6" height="52"/><image class="show-on" href="../共用/圖/物-紅燈籠-亮.webp" x="263.2" y="64.6" width="33.6" height="52"/><circle cx="280" cy="92.6" r="28" fill="transparent"/></g><g class="lan4 req" data-act="tap" role="button" tabindex="0" aria-label="點亮第五盞燈籠" data-once><circle class="show-on" cx="360" cy="76.2" r="40" fill="url(#lglow)" style="mix-blend-mode:screen"/><image class="hide-on" href="../共用/圖/物-紅燈籠-暗.webp" x="343.2" y="48.2" width="33.6" height="52"/><image class="show-on" href="../共用/圖/物-紅燈籠-亮.webp" x="343.2" y="48.2" width="33.6" height="52"/><circle cx="360" cy="76.2" r="28" fill="transparent"/></g>
+                <g transform="translate(110 28) scale(.6)"><use class="fwk" href="#fw" style="--fc:#ffd54a;animation-delay:0s"/></g><g transform="translate(300 24) scale(.55)"><use class="fwk" href="#fw" style="--fc:#f29bb5;animation-delay:0.6s"/></g><g transform="translate(210 20) scale(.45)"><use class="fwk" href="#fw" style="--fc:#8fd3ff;animation-delay:1.1s"/></g>
               </svg>
             </div>
             <p class="hint"><span class="a">點一點，把 燈籠 點亮！</span><span class="b">好紅 好亮！</span></p>
@@ -599,14 +577,10 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
           <div class="pg pic">
             <div class="art">
               <svg viewBox="0 0 400 300" role="group" aria-label="天兵往下看，人間紅通通、亮晶晶">
-                <rect width="400" height="300" fill="#22305a"/>
-                <g class="mover" style="--x1:110px;--y1:70px;--s1:1;--x2:110px;--y2:-110px;--s2:1;--md:0.6s;--mt:2.4s"><use href="#cloud" transform="translate(0 4) scale(2.2)"/><use href="#soldier" transform="translate(-26 0) scale(0.55)"/><use href="#soldier" transform="translate(10 0) scale(0.55)"/></g>
-                <use class="fwk" href="#fw" transform="translate(250 60) scale(1)" style="--fc:#ffd54a"/><use class="fwk" href="#fw" transform="translate(340 90) scale(0.8)" style="--fc:#f29bb5"/><use class="fwk" href="#fw" transform="translate(300 40) scale(0.6)" style="--fc:#8fd3ff"/>
-                <path d="M0 230 Q200 216 400 230 V300 H0Z" fill="#6b3a3a"/>
-                <ellipse cx="200" cy="250" rx="220" ry="46" fill="#e9573f" opacity=".35"/>
-                <use href="#chouse" transform="translate(20 250) scale(1)" style="--win:#ffd54a"/><use href="#chouse" transform="translate(150 244) scale(1.2)" style="--win:#ffd54a"/><use href="#chouse" transform="translate(300 250) scale(1)" style="--win:#ffd54a"/>
-                <path d="M0 160 Q100 186 200 160 T400 160" stroke="#cfc4a8" stroke-width="2" fill="none"/>
-                <use href="#lantern" transform="translate(30 164) scale(0.9)"/><use href="#lantern" transform="translate(100 174) scale(0.9)"/><use href="#lantern" transform="translate(170 168) scale(0.9)"/><use href="#lantern" transform="translate(240 170) scale(0.9)"/><use href="#lantern" transform="translate(310 174) scale(0.9)"/><use href="#lantern" transform="translate(380 164) scale(0.9)"/>
+                <image href="圖/底5-平安.webp" x="0" y="0" width="400" height="300"/>
+                <g class="mover" style="--x1:110px;--y1:96px;--s1:1;--x2:110px;--y2:-30px;--s2:1;--md:0.6s;--mt:2.4s"><image href="圖/人-天兵-乘雲.webp" x="-48.3" y="-84" width="96.5" height="84"/></g>
+                <g transform="translate(260 50) scale(1)"><use class="fwk" href="#fw" style="--fc:#ffd54a;animation-delay:0s"/></g><g transform="translate(350 80) scale(0.8)"><use class="fwk" href="#fw" style="--fc:#f29bb5;animation-delay:0.6s"/></g><g transform="translate(310 30) scale(0.6)"><use class="fwk" href="#fw" style="--fc:#8fd3ff;animation-delay:1.1s"/></g>
+                <image href="../共用/圖/物-紅燈籠-亮.webp" x="121.0" y="210.0" width="18.1" height="28"/><image href="../共用/圖/物-紅燈籠-亮.webp" x="166.0" y="217.6" width="18.1" height="28"/><image href="../共用/圖/物-紅燈籠-亮.webp" x="226.0" y="217.6" width="18.1" height="28"/><image href="../共用/圖/物-紅燈籠-亮.webp" x="271.0" y="210.0" width="18.1" height="28"/>
                 <g data-act="rain" role="button" tabindex="0" aria-label="點一點，放煙火"><rect x="0" y="0" width="400" height="300" fill="transparent"/></g>
                 <g class="cheer"><rect x="85.0" y="120" width="230" height="42" rx="21" fill="#d94b3d" stroke="#fff" stroke-width="3"/><text x="200" y="150" text-anchor="middle" font-size="25" fill="#fff">元宵節快樂！</text></g>
               </svg>
