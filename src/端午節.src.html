@@ -311,8 +311,8 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
 .rainl { opacity: 0; transition: opacity .8s; }
 .s-river.done .rainl { opacity: .8; animation: rainfall .5s linear infinite; }
 @keyframes rainfall { to { transform: translate(-6px, 16px); } }
-.s-river .sky3 { fill: #b7c3cf; transition: fill 1.2s; }
-.s-river.done .sky3 { fill: #8d99a8; }
+.s-river .sky3 { fill: #ffffff; transition: fill 1.2s; }
+.s-river.done .sky3 { fill: #9aa4b2; }
 .s-river .qu3 { transition: opacity 2.4s var(--ease) 1s; }
 .s-river.done .qu3 { opacity: 0; }
 .boat4 { transform: translateX(0); transition: transform 1.2s var(--ease); }
@@ -487,14 +487,8 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
           <div class="pg pic">
             <div class="art">
               <svg viewBox="0 0 400 300" role="group" aria-label="江上的龍舟">
-                <rect width="400" height="300" fill="#d7ecf2"/>
-                <circle cx="330" cy="60" r="26" fill="#ffd54a"/>
-                <use href="#cloud" transform="translate(80 60) scale(1)"/><use href="#cloud" transform="translate(220 40) scale(0.8)"/>
-                <path d="M0 170 Q80 120 160 150 Q240 110 320 146 T400 140 V200 H0Z" fill="#8fc07a"/>
-                <path d="M0 190 Q200 176 400 190 V300 H0Z" fill="#5b9fb0"/>
-                <path d="M20 220 q14 -6 28 0 M120 250 q14 -6 28 0 M240 226 q14 -6 28 0 M330 262 q14 -6 28 0 M60 280 q14 -6 28 0" stroke="#cfe8ee" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                <g data-act="bump" role="button" tabindex="0" aria-label="點點龍舟"><g class="hopper"><use href="#dboat" transform="translate(196 236) scale(1.3)"/></g><rect x="60" y="170" width="290" height="100" fill="transparent"/></g>
-                <use href="#willow" transform="translate(30 200) scale(0.9)"/><use href="#willow" transform="translate(370 196) scale(0.8)"/>
+                <image href="圖/底0-封面.webp" x="0" y="0" width="400" height="300"/>
+                <g data-act="bump" role="button" tabindex="0" aria-label="點點龍舟"><g class="hopper"><image href="圖/物-龍舟.webp" x="85.0" y="168.3" width="230" height="91.4"/></g><rect x="80" y="160" width="240" height="100" fill="transparent"/></g>
               </svg>
             </div>
             <p class="hint">點點看龍舟！</p>
@@ -507,14 +501,11 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
           <div class="pg pic">
             <div class="art">
               <svg viewBox="0 0 400 300" role="group" aria-label="宮殿裡，屈原拿著[˙ㄓㄜ]竹簡，提醒國王">
-                <rect width="400" height="300" fill="#f3e2c0"/>
-                <rect y="250" width="400" height="50" fill="#c99a6b"/>
-                <g stroke="#263042" stroke-width="3"><rect x="20" y="40" width="22" height="210" fill="#c8423a"/><rect x="358" y="40" width="22" height="210" fill="#c8423a"/></g>
-                <path d="M0 40 H400" stroke="#8a5228" stroke-width="14"/>
-                <g stroke="#263042" stroke-width="3" stroke-linejoin="round"><rect x="250" y="190" width="100" height="16" fill="#8a5228"/><path d="M262 206 V250 M338 206 V250" stroke-width="5"/></g>
-                <use href="#emperor" transform="translate(300 252) scale(0.9)"/>
-                <use href="#qu" transform="translate(130 262) scale(0.95)"/>
-                <g data-act="done" role="button" tabindex="0" aria-label="點竹簡，聽屈原說"><g class="scroll"><g class="roll"><rect x="150" y="150" width="70" height="44" rx="3" fill="#e9d5a8" stroke="#263042" stroke-width="2.5"/><path d="M160 158 V186 M172 158 V186 M184 158 V186 M196 158 V186 M208 158 V186" stroke="#8a5228" stroke-width="2"/></g><rect x="146" y="146" width="8" height="52" rx="3" fill="#8a5228"/></g><rect x="140" y="140" width="90" height="64" fill="transparent"/></g>
+                <image href="圖/底1-屈原.webp" x="0" y="0" width="400" height="300"/>
+                <defs><clipPath id="deskclip"><rect x="0" y="0" width="400" height="191"/></clipPath></defs>
+                <g clip-path="url(#deskclip)"><image href="圖/人-楚王.webp" x="268.5" y="104" width="91.0" height="132"/></g>
+                <image href="圖/人-屈原-獻竹簡.webp" x="70.5" y="128" width="82.9" height="156"/>
+                <g data-act="done" role="button" tabindex="0" aria-label="點竹簡，聽屈原說"><g class="scroll"><image class="hide-done" href="圖/物-竹簡-捲.webp" x="119.0" y="192.5" width="58" height="31.0" style="--sd:0s"/><g class="roll show-done" style="--sd:0s"><image href="圖/物-竹簡-展開.webp" x="148" y="174.8" width="120" height="50.4"/></g></g><rect x="116" y="170" width="160" height="64" fill="transparent"/></g>
               </svg>
             </div>
             <p class="hint"><span class="a">點竹簡，聽 屈原 說！</span><span class="b">屈原 好用心！</span></p>
@@ -531,14 +522,9 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
           <div class="pg pic">
             <div class="art">
               <svg viewBox="0 0 400 300" role="group" aria-label="屈原坐在江邊，寫了[˙ㄌㄜ]好多詩">
-                <rect width="400" height="300" fill="#dfe8e4"/>
-                <path d="M0 150 Q100 120 200 146 T400 136 V200 H0Z" fill="#a9c79a"/>
-                <path d="M0 190 Q200 176 400 190 V300 H0Z" fill="#5b9fb0"/>
-                <path d="M20 220 q14 -6 28 0 M120 250 q14 -6 28 0 M240 226 q14 -6 28 0 M330 262 q14 -6 28 0 M60 280 q14 -6 28 0" stroke="#cfe8ee" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                <path d="M0 210 Q120 196 240 230 L260 300 H0Z" fill="#c9b48a"/>
-                <use href="#willow" transform="translate(300 200) scale(1.1)"/>
-                <g transform="translate(110 262)"><use class="sad" href="#qu" transform="translate(0 0) scale(0.9)"/></g>
-                <g data-act="done" role="button" tabindex="0" aria-label="點紙，幫[ㄅㄤ]屈原寫詩"><rect x="150" y="214" width="76" height="52" rx="2" fill="#fffdf8" stroke="#263042" stroke-width="2.5"/><g class="poem" stroke="#263042" stroke-width="2.5" stroke-linecap="round"><path d="M214 222 V258"/><path d="M200 222 V258"/><path d="M186 222 V258"/><path d="M172 222 V250"/></g><rect x="140" y="204" width="96" height="72" fill="transparent"/></g>
+                <image href="圖/底2-江邊.webp" x="0" y="0" width="400" height="300"/>
+                <image href="圖/人-屈原-坐著難過.webp" x="25.5" y="158" width="89.0" height="124"/>
+                <g data-act="done" role="button" tabindex="0" aria-label="點紙，幫[ㄅㄤ]屈原寫詩"><image href="圖/物-白紙.webp" x="116.0" y="235.2" width="88" height="53.6"/><g class="poem" stroke="#263042" stroke-width="2.2" stroke-linecap="round"><path d="M170 249 V275"/><path d="M160 249 V275"/><path d="M150 249 V275"/><path d="M140 249 V268"/></g><rect x="112" y="230" width="96" height="64" fill="transparent"/></g>
               </svg>
             </div>
             <p class="hint"><span class="a">點紙，幫[ㄅㄤ] 屈原 寫詩！</span><span class="b">寫了[˙ㄌㄜ] 好多 詩！</span></p>
@@ -555,13 +541,9 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
           <div class="pg pic">
             <div class="art">
               <svg viewBox="0 0 400 300" role="group" aria-label="下雨的江邊">
-                <rect class="sky3" width="400" height="300"/>
-                <use href="#cloud" transform="translate(80 50) scale(1.6)" style="--c:#9aa6b5"/><use href="#cloud" transform="translate(250 40) scale(1.8)" style="--c:#9aa6b5"/><use href="#cloud" transform="translate(360 70) scale(1.2)" style="--c:#9aa6b5"/>
-                <path d="M0 160 Q100 136 200 156 T400 150 V200 H0Z" fill="#8aa08a"/>
-                <path d="M0 190 Q200 176 400 190 V300 H0Z" fill="#5b9fb0"/>
-                <path d="M20 220 q14 -6 28 0 M120 250 q14 -6 28 0 M240 226 q14 -6 28 0 M330 262 q14 -6 28 0 M60 280 q14 -6 28 0" stroke="#cfe8ee" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                <path d="M200 200 Q300 196 400 210 V300 H230Z" fill="#b8a888"/>
-                <g class="qu3"><use class="sad" href="#qu" transform="translate(300 262) scale(0.9)"/></g>
+                <image href="圖/底3-下雨.webp" x="0" y="0" width="400" height="300"/>
+                <rect class="sky3" width="400" height="300" style="mix-blend-mode:multiply"/>
+                <g class="qu3"><image href="圖/人-屈原-背影.webp" x="277.6" y="136" width="64.8" height="134"/></g>
                 <g class="rainl" stroke="#e8f0f6" stroke-width="2" stroke-linecap="round"><path d="M20 20 l-6 16"/><path d="M20 90 l-6 16"/><path d="M20 160 l-6 16"/><path d="M54 20 l-6 16"/><path d="M54 90 l-6 16"/><path d="M54 160 l-6 16"/><path d="M88 20 l-6 16"/><path d="M88 90 l-6 16"/><path d="M88 160 l-6 16"/><path d="M122 20 l-6 16"/><path d="M122 90 l-6 16"/><path d="M122 160 l-6 16"/><path d="M156 20 l-6 16"/><path d="M156 90 l-6 16"/><path d="M156 160 l-6 16"/><path d="M190 20 l-6 16"/><path d="M190 90 l-6 16"/><path d="M190 160 l-6 16"/><path d="M224 20 l-6 16"/><path d="M224 90 l-6 16"/><path d="M224 160 l-6 16"/><path d="M258 20 l-6 16"/><path d="M258 90 l-6 16"/><path d="M258 160 l-6 16"/><path d="M292 20 l-6 16"/><path d="M292 90 l-6 16"/><path d="M292 160 l-6 16"/><path d="M326 20 l-6 16"/><path d="M326 90 l-6 16"/><path d="M326 160 l-6 16"/><path d="M360 20 l-6 16"/><path d="M360 90 l-6 16"/><path d="M360 160 l-6 16"/><path d="M394 20 l-6 16"/><path d="M394 90 l-6 16"/><path d="M394 160 l-6 16"/></g>
                 <g data-act="done" role="button" tabindex="0" aria-label="點點烏雲"><rect x="0" y="0" width="400" height="120" fill="transparent"/></g>
               </svg>
@@ -580,14 +562,10 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
           <div class="pg pic">
             <div class="art">
               <svg viewBox="0 0 400 300" role="group" aria-label="漁夫們划著[˙ㄓㄜ]龍舟，敲鑼打鼓">
-                <rect width="400" height="300" fill="#d7ecf2"/>
-                <use href="#cloud" transform="translate(100 50) scale(1)"/><use href="#cloud" transform="translate(300 40) scale(0.8)"/>
-                <path d="M0 150 Q100 120 200 146 T400 136 V200 H0Z" fill="#8fc07a"/>
-                <path d="M0 190 Q200 176 400 190 V300 H0Z" fill="#5b9fb0"/>
-                <path d="M20 220 q14 -6 28 0 M120 250 q14 -6 28 0 M240 226 q14 -6 28 0 M330 262 q14 -6 28 0 M60 280 q14 -6 28 0" stroke="#cfe8ee" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                <g class="boat4"><use href="#dboat" transform="translate(160 232) scale(1)"/></g>
-                <text class="dong4" x="200" y="120" text-anchor="middle" font-size="30" fill="#c8423a">咚！咚！咚！</text>
-                <g data-act="step" role="button" tabindex="0" aria-label="點鼓，划龍舟" data-bump=".s-boat .hopper"><g class="hopper"><use href="#drum" transform="translate(46 274) scale(1.2)"/></g><circle cx="46" cy="254" r="40" fill="transparent"/></g>
+                <image href="圖/底4-龍舟.webp" x="0" y="0" width="400" height="300"/>
+                <g class="boat4"><image href="圖/物-龍舟.webp" x="63.0" y="158.2" width="190" height="75.5"/></g>
+                <text class="dong4" x="200" y="80" text-anchor="middle" font-size="30" fill="#c8423a">咚！咚！咚！</text>
+                <g data-act="step" role="button" tabindex="0" aria-label="點鼓，划龍舟" data-bump=".s-boat .hopper"><g class="hopper"><image href="圖/物-鼓.webp" x="17.0" y="208" width="66.0" height="84"/></g><circle cx="50" cy="252" r="42" fill="transparent"/></g>
               </svg>
             </div>
             <p class="hint"><span class="a">點鼓 三下，划 龍舟！</span><span class="b">快！快！快去 找 屈原！</span></p>
@@ -604,17 +582,11 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
           <div class="pg pic">
             <div class="art">
               <svg viewBox="0 0 400 300" role="group" aria-label="大家把粽子[˙ㄗ]丟進江裡給[ㄍㄟˇ]魚吃">
-                <rect width="400" height="300" fill="#d7ecf2"/>
-                <circle cx="70" cy="60" r="26" fill="#ffd54a"/>
-                <path d="M0 150 Q100 120 200 146 T400 136 V180 H0Z" fill="#8fc07a"/>
-                <path d="M0 170 Q200 156 400 170 V250 H0Z" fill="#5b9fb0"/>
-                <g class="fish5"><use href="#fish" transform="translate(90 210) scale(1.2)"/><use href="#fish" transform="translate(180 226) scale(1)"/><use href="#fish" transform="translate(270 204) scale(1.1)"/></g>
-                <path d="M0 240 Q200 226 400 240 V300 H0Z" fill="#c9b48a"/>
-                <use href="#folk" transform="translate(330 292) scale(0.6)" style="--robe:#d9667a;--buns:1"/><use href="#fisher" transform="translate(370 292) scale(0.56)"/>
-                <g class="zz req" data-act="tap" role="button" tabindex="0" aria-label="丟第一個粽子[˙ㄗ]" data-once><g class="fly" style="--dx:40px;--dy:-70px"><use href="#zong" transform="translate(80 274) scale(1.3)"/><rect x="56" y="238" width="48" height="48" fill="transparent"/></g></g>
-                <g class="zz req" data-act="tap" role="button" tabindex="0" aria-label="丟第二個粽子[˙ㄗ]" data-once><g class="fly" style="--dx:20px;--dy:-66px"><use href="#zong" transform="translate(160 280) scale(1.3)"/><rect x="136" y="244" width="48" height="48" fill="transparent"/></g></g>
-                <g class="zz req" data-act="tap" role="button" tabindex="0" aria-label="丟第三個粽子[˙ㄗ]" data-once><g class="fly" style="--dx:0px;--dy:-72px"><use href="#zong" transform="translate(240 274) scale(1.3)"/><rect x="216" y="238" width="48" height="48" fill="transparent"/></g></g>
-                <g class="cheer"><rect x="90.0" y="100" width="220" height="42" rx="21" fill="#3d7a35" stroke="#fff" stroke-width="3"/><text x="200" y="130" text-anchor="middle" font-size="25" fill="#fff">端午節快樂！</text></g>
+                <image href="圖/底5-粽子.webp" x="0" y="0" width="400" height="300"/>
+                <g class="fish5" opacity=".92"><image href="圖/物-魚.webp" x="73.0" y="160" width="46" height="35.8"/><image href="圖/物-魚.webp" x="166.0" y="176" width="40" height="31.1"/><image href="圖/物-魚.webp" x="254.0" y="164" width="44" height="34.2"/></g>
+                <image href="../共用/圖/人-村民媽媽-笑.webp" x="289.3" y="182" width="45.5" height="112"/><image href="圖/人-漁夫.webp" x="329.7" y="180" width="60.6" height="114"/>
+                <g class="zz req" data-act="tap" role="button" tabindex="0" aria-label="丟第一個粽子[˙ㄗ]" data-once><g class="fly" style="--dx:40px;--dy:-78px"><image href="圖/物-粽子.webp" x="59.0" y="251.1" width="42" height="41.9"/><rect x="56" y="248" width="48" height="48" fill="transparent"/></g></g><g class="zz req" data-act="tap" role="button" tabindex="0" aria-label="丟第二個粽子[˙ㄗ]" data-once><g class="fly" style="--dx:20px;--dy:-74px"><image href="圖/物-粽子.webp" x="139.0" y="257.1" width="42" height="41.9"/><rect x="136" y="254" width="48" height="48" fill="transparent"/></g></g><g class="zz req" data-act="tap" role="button" tabindex="0" aria-label="丟第三個粽子[˙ㄗ]" data-once><g class="fly" style="--dx:0px;--dy:-80px"><image href="圖/物-粽子.webp" x="219.0" y="251.1" width="42" height="41.9"/><rect x="216" y="248" width="48" height="48" fill="transparent"/></g></g>
+                <g class="cheer"><rect x="90.0" y="96" width="220" height="42" rx="21" fill="#3d7a35" stroke="#fff" stroke-width="3"/><text x="200" y="126" text-anchor="middle" font-size="25" fill="#fff">端午節快樂！</text></g>
               </svg>
             </div>
             <p class="hint"><span class="a">點粽子[˙ㄗ]，丟進 江裡！</span><span class="b">端午節快樂！</span></p>
