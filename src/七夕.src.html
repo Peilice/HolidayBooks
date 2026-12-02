@@ -300,10 +300,11 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
 .petal.r { border-radius: 50%; }
 @keyframes fall { to { transform: translate(var(--sway, 20px), var(--fall, 600px)) rotate(400deg); } }
 
+.drift { transform-box: fill-box; animation: float 2.4s ease-in-out infinite alternate; }
 .bigstar { transform-box: fill-box; transform-origin: center; transition: transform .6s cubic-bezier(.34, 1.56, .64, 1); }
 .lit .bigstar { transform: scale(1.6); }
-.halo1 { opacity: .2; transition: opacity .6s; }
-.lit .halo1 { opacity: .55; }
+.halo1 { opacity: .35; transition: opacity .6s; }
+.lit .halo1 { opacity: 1; }
 .moo { opacity: 0; transition: opacity .4s; }
 .s-ox.done .moo { opacity: 1; }
 .rainbow path { stroke-dasharray: 420; stroke-dashoffset: 420; transition: stroke-dashoffset 1.4s var(--ease); }
@@ -311,7 +312,7 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
 .s-weave.done .rainbow path:nth-child(2) { transition-delay: .25s; }
 .s-weave.done .rainbow path:nth-child(3) { transition-delay: .5s; }
 .s-weave.done .rainbow path:nth-child(4) { transition-delay: .75s; }
-.milky { opacity: 0; transition: opacity 1.6s var(--ease) .4s; }
+.milky { opacity: 0; transition: opacity 2s var(--ease) .6s; }
 .s-gal.done .milky { opacity: 1; }
 .streak { stroke-dasharray: 360; stroke-dashoffset: 360; transition: stroke-dashoffset 1.2s var(--ease); }
 .s-gal.done .streak { stroke-dashoffset: 0; }
@@ -346,6 +347,7 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
 
 <svg class="defs" aria-hidden="true" focusable="false">
   <defs>
+    <radialGradient id="sglow"><stop offset="0" stop-color="#fff3c4" stop-opacity=".95"/><stop offset=".5" stop-color="#ffe08a" stop-opacity=".45"/><stop offset="1" stop-color="#ffe08a" stop-opacity="0"/></radialGradient>
     <!-- 古裝人物：腳底中心為原點；--robe 衣服、--sash 腰帶、--hair 頭髮、--beard 白鬍子[˙ㄗ]、--buns 兩側髮髻、--smile/--frown 表情 -->
     <symbol id="folk" overflow="visible">
       <g stroke="#263042" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
@@ -476,12 +478,9 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
           <div class="pg pic">
             <div class="art">
               <svg viewBox="0 0 400 300" role="group" aria-label="夜空中，銀河兩邊各有一顆亮亮的星星">
-                <rect width="400" height="300" fill="#22305a"/>
-                <path d="M150 0 Q210 150 170 300 H250 Q290 150 230 0Z" fill="#3a4a80" opacity=".8"/>
-                <g fill="#fff3c4" opacity=".8"><circle cx="191" cy="77" r="1.6"/><circle cx="233" cy="24" r="1.2"/><circle cx="218" cy="48" r="1.6"/><circle cx="224" cy="29" r="2.2"/><circle cx="177" cy="19" r="1.2"/><circle cx="205" cy="214" r="1.2"/><circle cx="180" cy="46" r="2.2"/><circle cx="204" cy="30" r="2.2"/><circle cx="165" cy="114" r="2.2"/><circle cx="230" cy="298" r="1.2"/><circle cx="223" cy="299" r="1.6"/><circle cx="156" cy="113" r="1.2"/><circle cx="221" cy="68" r="1.6"/><circle cx="203" cy="73" r="2.2"/><circle cx="165" cy="292" r="1.6"/><circle cx="221" cy="92" r="1.2"/><circle cx="224" cy="292" r="2.2"/><circle cx="174" cy="190" r="1.2"/><circle cx="220" cy="32" r="2.2"/><circle cx="157" cy="105" r="1.6"/><circle cx="237" cy="272" r="1.6"/><circle cx="249" cy="160" r="1.6"/><circle cx="224" cy="232" r="1.6"/><circle cx="188" cy="127" r="1.2"/><circle cx="239" cy="124" r="1.2"/><circle cx="223" cy="153" r="2.2"/><circle cx="213" cy="175" r="2.2"/><circle cx="207" cy="147" r="2.2"/><circle cx="159" cy="60" r="2.2"/><circle cx="203" cy="84" r="1.6"/><circle cx="169" cy="250" r="1.6"/><circle cx="155" cy="39" r="2.2"/><circle cx="223" cy="160" r="1.6"/><circle cx="238" cy="179" r="2.2"/><circle cx="213" cy="296" r="1.6"/><circle cx="158" cy="47" r="1.6"/><circle cx="210" cy="33" r="1.2"/><circle cx="243" cy="158" r="2.2"/><circle cx="223" cy="228" r="1.6"/><circle cx="241" cy="197" r="2.2"/><circle cx="194" cy="11" r="1.6"/><circle cx="195" cy="86" r="2.2"/><circle cx="164" cy="252" r="1.2"/><circle cx="177" cy="147" r="1.2"/><circle cx="244" cy="126" r="1.6"/><circle cx="200" cy="254" r="1.2"/><circle cx="171" cy="229" r="1.6"/><circle cx="220" cy="142" r="1.2"/><circle cx="205" cy="281" r="1.6"/><circle cx="240" cy="212" r="1.6"/><circle cx="237" cy="194" r="1.2"/><circle cx="169" cy="42" r="1.2"/><circle cx="169" cy="118" r="2.2"/><circle cx="179" cy="6" r="1.6"/><circle cx="225" cy="93" r="1.6"/><circle cx="186" cy="2" r="1.2"/><circle cx="203" cy="273" r="1.6"/><circle cx="228" cy="289" r="1.6"/><circle cx="166" cy="263" r="2.2"/><circle cx="233" cy="27" r="1.6"/><circle cx="249" cy="286" r="1.6"/><circle cx="200" cy="204" r="1.6"/><circle cx="163" cy="246" r="2.2"/><circle cx="201" cy="31" r="1.2"/><circle cx="158" cy="106" r="1.6"/><circle cx="170" cy="56" r="1.6"/><circle cx="226" cy="26" r="1.2"/><circle cx="150" cy="290" r="1.2"/><circle cx="218" cy="51" r="1.6"/><circle cx="228" cy="13" r="1.2"/></g>
-                <g fill="#fff"><circle cx="106" cy="157" r="1.6"/><circle cx="76" cy="162" r="1.6"/><circle cx="177" cy="154" r="1.6"/><circle cx="242" cy="31" r="1.2"/><circle cx="249" cy="119" r="1.6"/><circle cx="247" cy="79" r="1.2"/><circle cx="73" cy="26" r="2"/><circle cx="175" cy="189" r="1.6"/><circle cx="245" cy="177" r="1.2"/><circle cx="264" cy="5" r="1.2"/><circle cx="270" cy="92" r="1.2"/><circle cx="353" cy="139" r="1.2"/><circle cx="388" cy="135" r="1.6"/><circle cx="329" cy="23" r="2"/><circle cx="133" cy="132" r="1.6"/><circle cx="85" cy="91" r="1.2"/><circle cx="272" cy="138" r="2"/><circle cx="168" cy="162" r="1.2"/><circle cx="313" cy="194" r="1.2"/><circle cx="122" cy="102" r="2"/><circle cx="116" cy="51" r="2"/><circle cx="252" cy="91" r="2"/><circle cx="14" cy="7" r="1.6"/><circle cx="241" cy="66" r="1.2"/><circle cx="354" cy="154" r="1.6"/><circle cx="228" cy="185" r="1.6"/><circle cx="186" cy="20" r="1.2"/><circle cx="52" cy="58" r="1.6"/><circle cx="100" cy="86" r="1.2"/><circle cx="247" cy="159" r="2"/></g>
-                <g data-act="lit" role="button" tabindex="0" aria-label="點亮兩顆星星"><circle class="halo1" cx="90" cy="130" r="34" fill="#fff3c4"/><circle class="halo1" cx="310" cy="150" r="34" fill="#fff3c4"/><use class="bigstar" href="#star" transform="translate(90 130) scale(2.4)"/><use class="bigstar" href="#star" transform="translate(310 150) scale(2.4)"/><rect x="0" y="60" width="400" height="140" fill="transparent"/></g>
-                <use href="#magpie" transform="translate(200 230) scale(1.4)"/><use href="#magpie" transform="translate(170 250) scale(1.1)"/><use href="#magpie" transform="translate(236 252) scale(1.1)"/>
+                <image href="圖/底0-封面.webp" x="0" y="0" width="400" height="300"/>
+                <g data-act="lit" role="button" tabindex="0" aria-label="點亮兩顆星星"><circle class="halo1" cx="90" cy="130" r="46" fill="url(#sglow)" style="mix-blend-mode:screen"/><circle class="halo1" cx="310" cy="150" r="46" fill="url(#sglow)" style="mix-blend-mode:screen"/><g transform="translate(90 130) scale(2.4)"><use class="bigstar" href="#star"/></g><g transform="translate(310 150) scale(2.4)"><use class="bigstar" href="#star"/></g><rect x="0" y="60" width="400" height="140" fill="transparent"/></g>
+                <image href="圖/物-喜鵲-飛.webp" x="161.0" y="202.9" width="78" height="66.1"/><image href="圖/物-喜鵲-飛.webp" x="121.0" y="237.4" width="58" height="49.2"/><image href="圖/物-喜鵲-飛.webp" x="223.0" y="239.4" width="58" height="49.2"/>
               </svg>
             </div>
             <p class="hint">點點看星星！</p>
@@ -494,16 +493,10 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
           <div class="pg pic">
             <div class="art">
               <svg viewBox="0 0 400 300" role="group" aria-label="牛郎和老牛在田裡工作">
-                <rect width="400" height="300" fill="#cfe8f5"/>
-                <circle cx="340" cy="60" r="24" fill="#ffd54a"/>
-                <use href="#cloud" transform="translate(80 60) scale(1)"/><use href="#cloud" transform="translate(220 40) scale(0.8)"/>
-                <path d="M0 160 Q100 130 200 150 T400 140 V300 H0Z" fill="#a9d18e"/>
-                <path d="M0 210 L400 200 V300 H0Z" fill="#b5d98a"/>
-                <path d="M0 230 L400 222 M0 256 L400 250 M0 282 L400 278" stroke="#8ab86a" stroke-width="2"/>
-                <use href="#chouse" transform="translate(300 196) scale(0.8)"/>
-                <use href="#niulang" transform="translate(110 272) scale(0.8)"/>
-                <g data-act="done" role="button" tabindex="0" aria-label="點老牛" data-bump=".s-ox .hopper"><g class="hopper"><use href="#ox" transform="translate(230 276) scale(1.2)"/></g><rect x="170" y="180" width="130" height="100" fill="transparent"/></g>
-                <g class="moo"><path d="M276 120 H350 Q360 120 360 130 V154 Q360 164 350 164 H300 L288 178 L290 164 H276 Q266 164 266 154 V130 Q266 120 276 120Z" fill="#fff" stroke="#263042" stroke-width="2.5"/><text x="313" y="150" text-anchor="middle" font-size="20" fill="#263042">哞～</text></g>
+                <image href="圖/底1-牛郎.webp" x="0" y="0" width="400" height="300"/>
+                <image href="圖/人-牛郎-拿鋤頭.webp" x="53.6" y="140" width="84.9" height="150"/>
+                <g data-act="done" role="button" tabindex="0" aria-label="點老牛" data-bump=".s-ox .hopper"><g class="hopper"><image href="圖/物-老牛.webp" x="182.7" y="178" width="146.6" height="112"/></g><rect x="180" y="170" width="150" height="122" fill="transparent"/></g>
+                <g class="moo"><path d="M286 106 H360 Q370 106 370 116 V140 Q370 150 360 150 H310 L298 164 L300 150 H286 Q276 150 276 140 V116 Q276 106 286 106Z" fill="#fff" stroke="#263042" stroke-width="2.5"/><text x="323" y="136" text-anchor="middle" font-size="20" fill="#263042">哞～</text></g>
               </svg>
             </div>
             <p class="hint"><span class="a">點點看 老牛！</span><span class="b">老牛 說：哞～</span></p>
@@ -521,16 +514,15 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
           <div class="pg pic">
             <div class="art">
               <svg viewBox="0 0 400 300" role="group" aria-label="織女在天上織布，織出漂亮的雲彩">
-                <rect width="400" height="300" fill="#e3ecf7"/>
-                <g class="rainbow" fill="none" stroke-width="12" stroke-linecap="round">
-                  <path d="M-10 120 Q200 20 410 120" stroke="#f29bb5"/>
-                  <path d="M-10 136 Q200 36 410 136" stroke="#f2c14e"/>
-                  <path d="M-10 152 Q200 52 410 152" stroke="#9fd18e"/>
-                  <path d="M-10 168 Q200 68 410 168" stroke="#8fc3ec"/>
+                <image href="圖/底2-織女.webp" x="0" y="0" width="400" height="300"/>
+                <g class="rainbow" fill="none" stroke-width="12" stroke-linecap="butt">
+                <path d="M-10 120 Q200 20 410 120" stroke="#f29bb5"/>
+                <path d="M-10 136 Q200 36 410 136" stroke="#f2c14e"/>
+                <path d="M-10 152 Q200 52 410 152" stroke="#9fd18e"/>
+                <path d="M-10 168 Q200 68 410 168" stroke="#8fc3ec"/>
                 </g>
-                <use href="#cloud" transform="translate(80 270) scale(2.6)"/><use href="#cloud" transform="translate(220 262) scale(3)"/><use href="#cloud" transform="translate(350 274) scale(2.4)"/>
-                <use href="#fairy" transform="translate(140 240) scale(0.85)"/>
-                <g data-act="done" role="button" tabindex="0" aria-label="點織布機"><g stroke="#263042" stroke-width="3" stroke-linejoin="round"><path d="M200 240 V150 M290 240 V150 M194 150 H296 M194 176 H296" stroke="#8a5228" stroke-width="5"/><rect x="210" y="180" width="70" height="44" fill="#fff"/></g><path d="M214 190 H276 M214 200 H276 M214 210 H276" stroke="#f29bb5" stroke-width="3"/><rect x="190" y="140" width="110" height="104" fill="transparent"/></g>
+                <image href="圖/人-織女-織布.webp" x="84.1" y="122" width="87.7" height="140"/>
+                <g data-act="done" role="button" tabindex="0" aria-label="點織布機"><image href="圖/物-織布機.webp" x="190.2" y="138" width="143.6" height="130"/><rect x="190" y="130" width="146" height="140" fill="transparent"/></g>
               </svg>
             </div>
             <p class="hint"><span class="a">點 織布機！</span><span class="b">好漂亮 的 雲彩！</span></p>
@@ -547,14 +539,11 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
           <div class="pg pic">
             <div class="art">
               <svg viewBox="0 0 400 300" role="group" aria-label="牛郎遇見了[˙ㄌㄜ]織女">
-                <rect width="400" height="300" fill="#cfe8f5"/>
-                <use href="#cloud" transform="translate(300 50) scale(1)"/><use href="#cloud" transform="translate(90 40) scale(0.8)"/>
-                <path d="M0 160 Q100 130 200 150 T400 140 V300 H0Z" fill="#a9d18e"/>
-                <path d="M0 220 Q200 206 400 222 V300 H0Z" fill="#b5d98a"/>
-                <use href="#ox" transform="translate(60 280) scale(0.8)"/>
-                <g data-act="done" role="button" tabindex="0" aria-label="讓牛郎和織女見面"><g class="mover" style="--x1:140px;--y1:272px;--s1:0.78;--x2:176px;--y2:266px;--s2:0.78;--md:0s;--mt:1.4s"><use href="#niulang" transform="translate(0 0) scale(1)"/><rect x="-26" y="-110" width="52" height="112" fill="transparent"/></g><g class="mover" style="--x1:320px;--y1:272px;--s1:0.78;--x2:226px;--y2:266px;--s2:0.78;--md:0s;--mt:1.4s"><use href="#fairy" transform="translate(0 0) scale(1)"/><rect x="-26" y="-110" width="52" height="112" fill="transparent"/></g></g>
-                <g class="show-done" style="--sd:1.3s"><use href="#heart" transform="translate(201 166) scale(1.4)"/></g>
-                <g class="show-done" style="--sd:2s"><use href="#folk" transform="translate(262 276) scale(0.46)" style="--robe:#f2a541"/><use href="#folk" transform="translate(140 276) scale(0.46)" style="--robe:#5aa7a0;--buns:1"/></g>
+                <image href="圖/底3-相遇.webp" x="0" y="0" width="400" height="300"/>
+                <image href="圖/物-老牛.webp" x="12.2" y="222" width="91.7" height="70"/>
+                <g data-act="done" role="button" tabindex="0" aria-label="讓牛郎和織女見面"><g class="mover" style="--x1:130px;--y1:290px;--s1:1;--x2:160px;--y2:288px;--s2:1;--md:0s;--mt:1.4s"><image href="圖/人-牛郎-笑.webp" x="-38.4" y="-130" width="76.7" height="130"/><rect x="-44" y="-130" width="88" height="132" fill="transparent"/></g><g class="mover" style="--x1:318px;--y1:290px;--s1:1;--x2:250px;--y2:288px;--s2:1;--md:0s;--mt:1.4s"><image href="圖/人-織女-笑.webp" x="-40.8" y="-128" width="81.6" height="128"/><rect x="-44" y="-128" width="88" height="130" fill="transparent"/></g></g>
+                <g class="show-done" style="--sd:1.3s"><use href="#heart" transform="translate(204 136) scale(1.4)"/></g>
+                <g class="show-done" style="--sd:2s"><image href="圖/人-兩個孩子-笑.webp" x="302.9" y="210" width="66.3" height="84"/></g>
               </svg>
             </div>
             <p class="hint"><span class="a">點一點，讓 他們 見面！</span><span class="b">一家人 好幸福！</span></p>
@@ -571,14 +560,12 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
           <div class="pg pic">
             <div class="art">
               <svg viewBox="0 0 400 300" role="group" aria-label="王母娘娘用髮簪畫出一條銀河，把牛郎和織女分開">
-                <rect width="400" height="300" fill="#22305a"/>
-                <g fill="#fff"><circle cx="106" cy="157" r="1.6"/><circle cx="76" cy="162" r="1.6"/><circle cx="177" cy="154" r="1.6"/><circle cx="242" cy="31" r="1.2"/><circle cx="249" cy="119" r="1.6"/><circle cx="247" cy="79" r="1.2"/><circle cx="73" cy="26" r="2"/><circle cx="175" cy="189" r="1.6"/><circle cx="245" cy="177" r="1.2"/><circle cx="264" cy="5" r="1.2"/><circle cx="270" cy="92" r="1.2"/><circle cx="353" cy="139" r="1.2"/><circle cx="388" cy="135" r="1.6"/><circle cx="329" cy="23" r="2"/><circle cx="133" cy="132" r="1.6"/><circle cx="85" cy="91" r="1.2"/><circle cx="272" cy="138" r="2"/><circle cx="168" cy="162" r="1.2"/><circle cx="313" cy="194" r="1.2"/><circle cx="122" cy="102" r="2"/><circle cx="116" cy="51" r="2"/><circle cx="252" cy="91" r="2"/><circle cx="14" cy="7" r="1.6"/><circle cx="241" cy="66" r="1.2"/><circle cx="354" cy="154" r="1.6"/><circle cx="228" cy="185" r="1.6"/><circle cx="186" cy="20" r="1.2"/><circle cx="52" cy="58" r="1.6"/><circle cx="100" cy="86" r="1.2"/><circle cx="247" cy="159" r="2"/></g>
-                <g class="milky"><path d="M150 0 Q210 150 170 300 H250 Q290 150 230 0Z" fill="#3a4a80"/><g fill="#fff3c4"><circle cx="191" cy="77" r="1.6"/><circle cx="233" cy="24" r="1.2"/><circle cx="218" cy="48" r="1.6"/><circle cx="224" cy="29" r="2.2"/><circle cx="177" cy="19" r="1.2"/><circle cx="205" cy="214" r="1.2"/><circle cx="180" cy="46" r="2.2"/><circle cx="204" cy="30" r="2.2"/><circle cx="165" cy="114" r="2.2"/><circle cx="230" cy="298" r="1.2"/><circle cx="223" cy="299" r="1.6"/><circle cx="156" cy="113" r="1.2"/><circle cx="221" cy="68" r="1.6"/><circle cx="203" cy="73" r="2.2"/><circle cx="165" cy="292" r="1.6"/><circle cx="221" cy="92" r="1.2"/><circle cx="224" cy="292" r="2.2"/><circle cx="174" cy="190" r="1.2"/><circle cx="220" cy="32" r="2.2"/><circle cx="157" cy="105" r="1.6"/><circle cx="237" cy="272" r="1.6"/><circle cx="249" cy="160" r="1.6"/><circle cx="224" cy="232" r="1.6"/><circle cx="188" cy="127" r="1.2"/><circle cx="239" cy="124" r="1.2"/><circle cx="223" cy="153" r="2.2"/><circle cx="213" cy="175" r="2.2"/><circle cx="207" cy="147" r="2.2"/><circle cx="159" cy="60" r="2.2"/><circle cx="203" cy="84" r="1.6"/><circle cx="169" cy="250" r="1.6"/><circle cx="155" cy="39" r="2.2"/><circle cx="223" cy="160" r="1.6"/><circle cx="238" cy="179" r="2.2"/><circle cx="213" cy="296" r="1.6"/><circle cx="158" cy="47" r="1.6"/><circle cx="210" cy="33" r="1.2"/><circle cx="243" cy="158" r="2.2"/><circle cx="223" cy="228" r="1.6"/><circle cx="241" cy="197" r="2.2"/><circle cx="194" cy="11" r="1.6"/><circle cx="195" cy="86" r="2.2"/><circle cx="164" cy="252" r="1.2"/><circle cx="177" cy="147" r="1.2"/><circle cx="244" cy="126" r="1.6"/><circle cx="200" cy="254" r="1.2"/><circle cx="171" cy="229" r="1.6"/><circle cx="220" cy="142" r="1.2"/><circle cx="205" cy="281" r="1.6"/><circle cx="240" cy="212" r="1.6"/><circle cx="237" cy="194" r="1.2"/><circle cx="169" cy="42" r="1.2"/><circle cx="169" cy="118" r="2.2"/><circle cx="179" cy="6" r="1.6"/><circle cx="225" cy="93" r="1.6"/><circle cx="186" cy="2" r="1.2"/><circle cx="203" cy="273" r="1.6"/><circle cx="228" cy="289" r="1.6"/><circle cx="166" cy="263" r="2.2"/><circle cx="233" cy="27" r="1.6"/><circle cx="249" cy="286" r="1.6"/><circle cx="200" cy="204" r="1.6"/><circle cx="163" cy="246" r="2.2"/><circle cx="201" cy="31" r="1.2"/><circle cx="158" cy="106" r="1.6"/><circle cx="170" cy="56" r="1.6"/><circle cx="226" cy="26" r="1.2"/><circle cx="150" cy="290" r="1.2"/><circle cx="218" cy="51" r="1.6"/><circle cx="228" cy="13" r="1.2"/></g></g>
-                <path class="streak" d="M200 60 Q230 160 200 300" stroke="#fff3c4" stroke-width="4" fill="none" stroke-linecap="round"/>
-                <path d="M0 250 Q200 236 400 250 V300 H0Z" fill="#3b4a3a"/>
-                <use class="sad" href="#niulang" transform="translate(80 286) scale(0.72)"/><use href="#folk" transform="translate(116 288) scale(0.42)" style="--robe:#f2a541;--smile:0;--frown:1"/><use href="#folk" transform="translate(44 288) scale(0.42)" style="--robe:#5aa7a0;--buns:1;--smile:0;--frown:1"/>
-                <use href="#cloud" transform="translate(330 150) scale(1.6)"/><use class="sad" href="#fairy" transform="translate(330 146) scale(0.62)"/>
-                <g data-act="done" role="button" tabindex="0" aria-label="點王母娘娘的髮簪"><use href="#cloud" transform="translate(220 70) scale(1.8)"/><use href="#queen" transform="translate(214 66) scale(0.6)"/><path d="M230 18 L254 6" stroke="#f2c14e" stroke-width="4" stroke-linecap="round"/><rect x="170" y="-10" width="100" height="90" fill="transparent"/></g>
+                <image href="圖/底4-銀河.webp" x="0" y="0" width="400" height="300"/>
+                <image class="milky" href="圖/底4-銀河後.webp" x="0" y="0" width="400" height="300"/>
+                <path class="streak" d="M200 60 Q230 160 205 240" stroke="#fff3c4" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <image href="圖/人-兩個孩子-難過.webp" x="22.8" y="220" width="58.4" height="74"/><image href="圖/人-牛郎-難過.webp" x="84.7" y="174" width="66.6" height="118"/>
+                <g class="drift"><image href="圖/人-織女-乘雲難過.webp" x="292.8" y="102" width="74.4" height="112"/></g>
+                <g data-act="done" role="button" tabindex="0" aria-label="點王母娘娘的髮簪"><image href="圖/人-王母娘娘-拿髮簪.webp" x="183.1" y="8" width="57.8" height="104"/><rect x="170" y="4" width="90" height="110" fill="transparent"/></g>
               </svg>
             </div>
             <p class="hint"><span class="a">點 王母娘娘 的 髮簪！</span><span class="b">銀河 把 他們 分開 了[˙ㄌㄜ]……</span></p>
@@ -595,15 +582,12 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
           <div class="pg pic">
             <div class="art">
               <svg viewBox="0 0 400 300" role="group" aria-label="喜鵲搭成鵲橋，讓牛郎和織女見面">
-                <rect width="400" height="300" fill="#22305a"/>
-                <g fill="#fff"><circle cx="106" cy="157" r="1.6"/><circle cx="76" cy="162" r="1.6"/><circle cx="177" cy="154" r="1.6"/><circle cx="242" cy="31" r="1.2"/><circle cx="249" cy="119" r="1.6"/><circle cx="247" cy="79" r="1.2"/><circle cx="73" cy="26" r="2"/><circle cx="175" cy="189" r="1.6"/><circle cx="245" cy="177" r="1.2"/><circle cx="264" cy="5" r="1.2"/><circle cx="270" cy="92" r="1.2"/><circle cx="353" cy="139" r="1.2"/><circle cx="388" cy="135" r="1.6"/><circle cx="329" cy="23" r="2"/><circle cx="133" cy="132" r="1.6"/><circle cx="85" cy="91" r="1.2"/><circle cx="272" cy="138" r="2"/><circle cx="168" cy="162" r="1.2"/><circle cx="313" cy="194" r="1.2"/><circle cx="122" cy="102" r="2"/><circle cx="116" cy="51" r="2"/><circle cx="252" cy="91" r="2"/><circle cx="14" cy="7" r="1.6"/><circle cx="241" cy="66" r="1.2"/><circle cx="354" cy="154" r="1.6"/><circle cx="228" cy="185" r="1.6"/><circle cx="186" cy="20" r="1.2"/><circle cx="52" cy="58" r="1.6"/><circle cx="100" cy="86" r="1.2"/><circle cx="247" cy="159" r="2"/></g>
-                <path d="M150 0 Q210 150 170 300 H250 Q290 150 230 0Z" fill="#3a4a80"/>
-                <g fill="#fff3c4"><circle cx="191" cy="77" r="1.6"/><circle cx="233" cy="24" r="1.2"/><circle cx="218" cy="48" r="1.6"/><circle cx="224" cy="29" r="2.2"/><circle cx="177" cy="19" r="1.2"/><circle cx="205" cy="214" r="1.2"/><circle cx="180" cy="46" r="2.2"/><circle cx="204" cy="30" r="2.2"/><circle cx="165" cy="114" r="2.2"/><circle cx="230" cy="298" r="1.2"/><circle cx="223" cy="299" r="1.6"/><circle cx="156" cy="113" r="1.2"/><circle cx="221" cy="68" r="1.6"/><circle cx="203" cy="73" r="2.2"/><circle cx="165" cy="292" r="1.6"/><circle cx="221" cy="92" r="1.2"/><circle cx="224" cy="292" r="2.2"/><circle cx="174" cy="190" r="1.2"/><circle cx="220" cy="32" r="2.2"/><circle cx="157" cy="105" r="1.6"/><circle cx="237" cy="272" r="1.6"/><circle cx="249" cy="160" r="1.6"/><circle cx="224" cy="232" r="1.6"/><circle cx="188" cy="127" r="1.2"/><circle cx="239" cy="124" r="1.2"/><circle cx="223" cy="153" r="2.2"/><circle cx="213" cy="175" r="2.2"/><circle cx="207" cy="147" r="2.2"/><circle cx="159" cy="60" r="2.2"/><circle cx="203" cy="84" r="1.6"/><circle cx="169" cy="250" r="1.6"/><circle cx="155" cy="39" r="2.2"/><circle cx="223" cy="160" r="1.6"/><circle cx="238" cy="179" r="2.2"/><circle cx="213" cy="296" r="1.6"/><circle cx="158" cy="47" r="1.6"/><circle cx="210" cy="33" r="1.2"/><circle cx="243" cy="158" r="2.2"/><circle cx="223" cy="228" r="1.6"/><circle cx="241" cy="197" r="2.2"/><circle cx="194" cy="11" r="1.6"/><circle cx="195" cy="86" r="2.2"/><circle cx="164" cy="252" r="1.2"/><circle cx="177" cy="147" r="1.2"/><circle cx="244" cy="126" r="1.6"/><circle cx="200" cy="254" r="1.2"/><circle cx="171" cy="229" r="1.6"/><circle cx="220" cy="142" r="1.2"/><circle cx="205" cy="281" r="1.6"/><circle cx="240" cy="212" r="1.6"/><circle cx="237" cy="194" r="1.2"/><circle cx="169" cy="42" r="1.2"/><circle cx="169" cy="118" r="2.2"/><circle cx="179" cy="6" r="1.6"/><circle cx="225" cy="93" r="1.6"/><circle cx="186" cy="2" r="1.2"/><circle cx="203" cy="273" r="1.6"/><circle cx="228" cy="289" r="1.6"/><circle cx="166" cy="263" r="2.2"/><circle cx="233" cy="27" r="1.6"/><circle cx="249" cy="286" r="1.6"/><circle cx="200" cy="204" r="1.6"/><circle cx="163" cy="246" r="2.2"/><circle cx="201" cy="31" r="1.2"/><circle cx="158" cy="106" r="1.6"/><circle cx="170" cy="56" r="1.6"/><circle cx="226" cy="26" r="1.2"/><circle cx="150" cy="290" r="1.2"/><circle cx="218" cy="51" r="1.6"/><circle cx="228" cy="13" r="1.2"/></g>
-                <path class="show-done" d="M120 236 Q200 150 280 236" stroke="#8fa6d9" stroke-width="10" fill="none" stroke-linecap="round" stroke-opacity=".5"/>
-                <g class="mag req" data-act="tap" role="button" tabindex="0" aria-label="叫第一隻喜鵲來" data-once><circle class="slot6" cx="140" cy="214" r="15" fill="none" stroke="#fff3c4" stroke-width="2" stroke-dasharray="4 4"/><g class="bird"><use href="#magpie" transform="translate(140 214) scale(1.1)"/></g><circle cx="140" cy="214" r="20" fill="transparent"/></g><g class="mag req" data-act="tap" role="button" tabindex="0" aria-label="叫第二隻喜鵲來" data-once><circle class="slot6" cx="170" cy="184" r="15" fill="none" stroke="#fff3c4" stroke-width="2" stroke-dasharray="4 4"/><g class="bird"><use href="#magpie" transform="translate(170 184) scale(1.1)"/></g><circle cx="170" cy="184" r="20" fill="transparent"/></g><g class="mag req" data-act="tap" role="button" tabindex="0" aria-label="叫第三隻喜鵲來" data-once><circle class="slot6" cx="200" cy="174" r="15" fill="none" stroke="#fff3c4" stroke-width="2" stroke-dasharray="4 4"/><g class="bird"><use href="#magpie" transform="translate(200 174) scale(1.1)"/></g><circle cx="200" cy="174" r="20" fill="transparent"/></g><g class="mag req" data-act="tap" role="button" tabindex="0" aria-label="叫第四隻喜鵲來" data-once><circle class="slot6" cx="230" cy="184" r="15" fill="none" stroke="#fff3c4" stroke-width="2" stroke-dasharray="4 4"/><g class="bird"><use href="#magpie" transform="translate(230 184) scale(1.1)"/></g><circle cx="230" cy="184" r="20" fill="transparent"/></g><g class="mag req" data-act="tap" role="button" tabindex="0" aria-label="叫第五隻喜鵲來" data-once><circle class="slot6" cx="260" cy="214" r="15" fill="none" stroke="#fff3c4" stroke-width="2" stroke-dasharray="4 4"/><g class="bird"><use href="#magpie" transform="translate(260 214) scale(1.1)"/></g><circle cx="260" cy="214" r="20" fill="transparent"/></g>
-                <g class="mover" style="--x1:70px;--y1:280px;--s1:0.7;--x2:182px;--y2:196px;--s2:0.5;--md:1s;--mt:1.8s"><use href="#niulang" transform="translate(0 0) scale(1)"/></g>
-                <g class="mover" style="--x1:330px;--y1:280px;--s1:0.7;--x2:218px;--y2:196px;--s2:0.5;--md:1s;--mt:1.8s"><use href="#fairy" transform="translate(0 0) scale(1)"/></g>
-                <g class="show-done" style="--sd:2.6s"><use href="#heart" transform="translate(200 120) scale(1.3)"/></g>
+                <image href="圖/底5-鵲橋.webp" x="0" y="0" width="400" height="300"/>
+                <path class="show-done" d="M118 238 Q200 150 282 238" stroke="#8fa6d9" stroke-width="10" fill="none" stroke-linecap="round" stroke-opacity=".5"/>
+                <g class="mag req" data-act="tap" role="button" tabindex="0" aria-label="叫第一隻喜鵲來" data-once><circle class="slot6" cx="140" cy="214" r="15" fill="none" stroke="#fff3c4" stroke-width="2" stroke-dasharray="4 4"/><g class="bird"><image href="圖/物-喜鵲-停.webp" x="120.0" y="197.4" width="40" height="29.1"/></g><circle cx="140" cy="214" r="20" fill="transparent"/></g><g class="mag req" data-act="tap" role="button" tabindex="0" aria-label="叫第二隻喜鵲來" data-once><circle class="slot6" cx="170" cy="184" r="15" fill="none" stroke="#fff3c4" stroke-width="2" stroke-dasharray="4 4"/><g class="bird"><image href="圖/物-喜鵲-停.webp" x="150.0" y="167.4" width="40" height="29.1"/></g><circle cx="170" cy="184" r="20" fill="transparent"/></g><g class="mag req" data-act="tap" role="button" tabindex="0" aria-label="叫第三隻喜鵲來" data-once><circle class="slot6" cx="200" cy="174" r="15" fill="none" stroke="#fff3c4" stroke-width="2" stroke-dasharray="4 4"/><g class="bird"><image href="圖/物-喜鵲-停.webp" x="180.0" y="157.4" width="40" height="29.1"/></g><circle cx="200" cy="174" r="20" fill="transparent"/></g><g class="mag req" data-act="tap" role="button" tabindex="0" aria-label="叫第四隻喜鵲來" data-once><circle class="slot6" cx="230" cy="184" r="15" fill="none" stroke="#fff3c4" stroke-width="2" stroke-dasharray="4 4"/><g class="bird"><image href="圖/物-喜鵲-停.webp" x="210.0" y="167.4" width="40" height="29.1"/></g><circle cx="230" cy="184" r="20" fill="transparent"/></g><g class="mag req" data-act="tap" role="button" tabindex="0" aria-label="叫第五隻喜鵲來" data-once><circle class="slot6" cx="260" cy="214" r="15" fill="none" stroke="#fff3c4" stroke-width="2" stroke-dasharray="4 4"/><g class="bird"><image href="圖/物-喜鵲-停.webp" x="240.0" y="197.4" width="40" height="29.1"/></g><circle cx="260" cy="214" r="20" fill="transparent"/></g>
+                <g class="mover" style="--x1:62px;--y1:292px;--s1:1;--x2:182px;--y2:186px;--s2:.55;--md:1s;--mt:1.8s"><image href="圖/人-牛郎-伸手.webp" x="-32.6" y="-120" width="65.2" height="120"/></g>
+                <g class="mover" style="--x1:338px;--y1:292px;--s1:1;--x2:218px;--y2:186px;--s2:.55;--md:1s;--mt:1.8s"><image href="圖/人-織女-伸手.webp" x="-41.2" y="-120" width="82.4" height="120"/></g>
+                <g class="show-done" style="--sd:2.6s"><use href="#heart" transform="translate(200 104) scale(1.3)"/></g>
                 <g class="cheer"><rect x="105.0" y="14" width="190" height="42" rx="21" fill="#d9667a" stroke="#fff" stroke-width="3"/><text x="200" y="44" text-anchor="middle" font-size="25" fill="#fff">七夕快樂！</text></g>
               </svg>
             </div>
