@@ -300,6 +300,9 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
 .petal.r { border-radius: 50%; }
 @keyframes fall { to { transform: translate(var(--sway, 20px), var(--fall, 600px)) rotate(400deg); } }
 
+.row0 { transform-box: fill-box; transform-origin: 50% 80%; }
+.s-cover.done .row0 { animation: row0 .8s ease-in-out 4 alternate; }
+@keyframes row0 { from { transform: rotate(-1.5deg) translateY(0); } to { transform: rotate(1.5deg) translateY(-4px); } }
 .scroll .roll { transform-box: fill-box; transform-origin: 0 50%; transform: scaleX(.12); transition: transform 1s var(--ease); }
 .s-poet.done .scroll .roll { transform: none; }
 .poem path { stroke-dasharray: 60; stroke-dashoffset: 60; transition: stroke-dashoffset .8s var(--ease); }
@@ -488,7 +491,7 @@ svg [role="button"]:focus-visible, .art > svg:focus-visible { outline: 4px solid
             <div class="art">
               <svg viewBox="0 0 400 300" role="group" aria-label="江上的龍舟">
                 <image href="圖/底0-封面.webp" x="0" y="0" width="400" height="300"/>
-                <g data-act="bump" role="button" tabindex="0" aria-label="點點龍舟"><g class="hopper"><image href="圖/物-龍舟.webp" x="85.0" y="168.3" width="230" height="91.4"/></g><rect x="80" y="160" width="240" height="100" fill="transparent"/></g>
+                <g data-act="done" role="button" tabindex="0" aria-label="點點龍舟，划到右邊"><g class="mover" style="--x1:-88px;--y1:0px;--x2:88px;--y2:0px;--md:0s;--mt:3.2s"><g class="row0"><image href="圖/物-龍舟.webp" x="85.0" y="168.3" width="230" height="91.4"/></g><rect x="85" y="160" width="230" height="100" fill="transparent"/></g></g>
               </svg>
             </div>
             <p class="hint">點點看龍舟！</p>
